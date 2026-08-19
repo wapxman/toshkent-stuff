@@ -1,0 +1,192 @@
+/* Элементы визуальной среды для Ташкента — вёрстка кейса */
+
+:root {
+  --turq: #0e9aab;         /* ташкентская бирюза, основной цвет системы */
+  --turq-d: #0a7382;
+  --cobalt: #12406e;       /* кобальт узбекской майолики */
+  --gold: #f5b01a;         /* солнечное золото */
+  --warn: #ffd21e;         /* жёлтый — предупреждение */
+  --stop: #e11d2e;         /* красный — запрет */
+  --ink: #101013;
+  --light: #f0f0f0;
+  --mut: rgba(255, 255, 255, .62);
+  --mut-d: rgba(16, 16, 19, .62);
+  --col: 640px;            /* ширина текстовой колонки */
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 21px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+/* ---------- Служебная строка ---------- */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
+  display: flex; gap: 22px; align-items: center;
+  padding: 14px 26px;
+  font-size: 14px; letter-spacing: .02em;
+  color: rgba(255, 255, 255, .8);
+  background: linear-gradient(180deg, rgba(0, 0, 0, .55), transparent);
+  transition: background .3s, color .3s;
+}
+.topbar.solid { background: #000; color: #fff; }
+.topbar a { color: inherit; text-decoration: none; opacity: .78; }
+.topbar a:hover { opacity: 1; }
+.topbar .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; opacity: 1; }
+.topbar .brand svg { width: 22px; height: 22px; }
+.topbar .spacer { margin-left: auto; }
+
+/* ---------- Обложка ---------- */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .12) 46%, rgba(0, 0, 0, .5) 100%);
+}
+.hero-in { position: relative; z-index: 2; text-align: center; padding: 15vh 24px 0; max-width: 940px; }
+.hero h1 {
+  font-size: clamp(30px, 4.6vw, 54px); font-weight: 500; line-height: 1.1;
+  margin: 0 0 22px; letter-spacing: -.015em;
+  text-shadow: 0 2px 34px rgba(0, 0, 0, .5);
+}
+.hero .lead { font-size: clamp(17px, 1.55vw, 21px); color: rgba(255, 255, 255, .93); margin: 0 auto; max-width: 620px; text-shadow: 0 2px 20px rgba(0, 0, 0, .55); }
+.hero .crumbs { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .72); margin-bottom: 26px; }
+
+/* ---------- Секции ---------- */
+.sec { padding: 92px 24px; }
+.sec.light { background: var(--light); color: var(--ink); }
+.sec.dark { background: #000; color: #fff; }
+.sec.ink { background: var(--ink); color: #fff; }
+.sec.accent { background: var(--turq); color: #fff; }
+.sec.cobalt { background: var(--cobalt); color: #fff; }
+.sec.tight { padding-top: 62px; padding-bottom: 62px; }
+
+.txt { max-width: var(--col); margin: 0 auto; text-align: center; }
+.txt h2 { font-size: clamp(23px, 2.4vw, 28px); font-weight: 600; margin: 0 0 20px; letter-spacing: -.01em; }
+.txt p { margin: 0 0 17px; }
+.txt p:last-child { margin-bottom: 0; }
+.sec.light .txt p { color: rgba(16, 16, 19, .82); }
+.sec.dark .txt p, .sec.ink .txt p { color: rgba(255, 255, 255, .8); }
+
+.wrap { max-width: 1240px; margin: 0 auto; }
+.wrap.narrow { max-width: 980px; }
+.mt { margin-top: 54px; }
+.mt-s { margin-top: 32px; }
+
+/* ---------- Полноэкранные фото ---------- */
+.shot { position: relative; line-height: 0; background: #0b0b0d; }
+.shot img { width: 100%; height: auto; }
+.shot.tall img { max-height: 92vh; object-fit: cover; }
+.cap {
+  font-size: 14px; color: var(--mut); text-align: center;
+  padding: 14px 24px 0; line-height: 1.45; background: #000;
+}
+.sec.light + .shot .cap { background: #000; }
+
+/* ---------- Сетки ---------- */
+.grid { display: grid; gap: 22px; }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.g6 { grid-template-columns: repeat(6, 1fr); }
+
+/* ---------- Айдентика ---------- */
+.logo-hero { display: flex; justify-content: center; padding: 18px 0 6px; }
+.logo-hero svg { width: min(560px, 88vw); height: auto; }
+
+.constr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: center; }
+.constr figure { margin: 0; text-align: center; }
+.constr svg { width: 100%; max-width: 240px; margin: 0 auto; }
+.constr figcaption { font-size: 14px; color: var(--mut-d); margin-top: 12px; }
+
+.dist { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.dist .d {
+  background: #fff; border-radius: 14px; padding: 20px 16px 16px; text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .09);
+}
+.sec.dark .dist .d, .sec.ink .dist .d { background: #131317; box-shadow: none; }
+.dist .d svg { width: 62px; height: 62px; margin: 0 auto 12px; }
+.dist .d b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.dist .d span { display: block; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; opacity: .5; margin-top: 3px; }
+
+/* ---------- Униформа (плоские фигуры) ---------- */
+.uni { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: end; }
+.uni figure { margin: 0; text-align: center; }
+.uni svg { width: 100%; max-width: 210px; margin: 0 auto; }
+.uni figcaption { font-size: 13px; color: var(--mut-d); margin-top: 10px; letter-spacing: .01em; }
+
+/* ---------- Стикеры ---------- */
+.stick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.stick svg { width: 100%; max-width: 210px; margin: 0 auto; }
+
+/* ---------- Знаки ---------- */
+.signs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.signs svg { width: 100%; max-width: 230px; margin: 0 auto; }
+
+/* ---------- Объявления ---------- */
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: start; }
+.notes svg { width: 100%; margin: 0 auto; box-shadow: 0 8px 34px rgba(0, 0, 0, .16); border-radius: 3px; }
+
+/* ---------- Навигация ---------- */
+.plates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+.plates figure { margin: 0; }
+.plates svg { width: 100%; }
+.plates figcaption { font-size: 13.5px; color: var(--mut-d); margin-top: 11px; text-align: center; }
+.sec.dark .plates figcaption, .sec.ink .plates figcaption { color: var(--mut); }
+
+/* ---------- Двуязычие ---------- */
+.bi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; max-width: 900px; margin: 0 auto; }
+.bi .card { background: rgba(255, 255, 255, .14); border-radius: 16px; padding: 26px 24px; }
+.bi .card h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; font-weight: 600; }
+.bi .card p { margin: 0; font-size: 19px; }
+
+/* ---------- Цифры ---------- */
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 980px; margin: 0 auto; }
+.nums .n { text-align: center; }
+.nums .n b { display: block; font-size: clamp(34px, 4.4vw, 52px); font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+.nums .n span { display: block; font-size: 14.5px; opacity: .68; margin-top: 9px; }
+
+/* ---------- Титры ---------- */
+.credits { background: #000; color: #fff; padding: 76px 24px 30px; }
+.credits .cin { max-width: var(--col); margin: 0 auto; }
+.credits .row { display: flex; gap: 16px; padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, .13); font-size: 15px; }
+.credits .row h4 { margin: 0; flex: 0 0 210px; font-weight: 700; color: rgba(255, 255, 255, .55); font-size: 15px; }
+.credits .row div { flex: 1; }
+.credits .note { font-size: 14.5px; color: var(--mut); margin-top: 34px; line-height: 1.6; }
+.credits .foot { max-width: var(--col); margin: 40px auto 0; font-size: 13px; color: rgba(255, 255, 255, .38); text-align: center; line-height: 1.7; }
+
+/* ---------- Появление ---------- */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .3, 1); }
+.rv.in { opacity: 1; transform: none; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1000px) {
+  body { font-size: 18px; }
+  .sec { padding: 66px 20px; }
+  .dist, .uni, .signs, .stick { grid-template-columns: repeat(2, 1fr); }
+  .constr, .notes { grid-template-columns: 1fr; gap: 32px; }
+  .plates, .bi { grid-template-columns: 1fr; }
+  .nums { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+  .g3, .g4, .g6 { grid-template-columns: repeat(2, 1fr); }
+  .credits .row { flex-direction: column; gap: 3px; }
+  .credits .row h4 { flex: none; }
+  .topbar { gap: 14px; font-size: 12.5px; padding: 11px 16px; }
+  .topbar .hide-s { display: none; }
+}
+
+@media (max-width: 560px) {
+  .dist, .uni, .signs, .stick, .g3, .g4, .g6 { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hero-in { padding-top: 19vh; }
+}
