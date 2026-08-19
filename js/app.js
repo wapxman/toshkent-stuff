@@ -396,14 +396,12 @@
              font-size="76" font-weight="700" letter-spacing="-1" fill="#fff">${l1}</text>
        <text x="380" y="180" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif"
              font-size="76" font-weight="700" letter-spacing="-1" fill="#fff">${l2}</text>
-       <text x="380" y="228" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif"
-             font-size="27" font-weight="500" letter-spacing="2" fill="#fff" opacity=".8">${uz}</text>
-       <g transform="translate(230,272)">
+       <text x="380" y="234" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif"
+             font-size="34" font-weight="500" letter-spacing="1" fill="#fff" opacity=".92">${uz}</text>
+       <g transform="translate(232,282)">
          ${star(44, 44, 42, '#fff')}
-         <text x="112" y="42" font-family="Inter,Helvetica,Arial,sans-serif" font-size="44"
+         <text x="112" y="60" font-family="Inter,Helvetica,Arial,sans-serif" font-size="48"
                font-weight="700" letter-spacing="2" fill="#fff">ТОШКЕНТ</text>
-         <text x="114" y="76" font-family="Inter,Helvetica,Arial,sans-serif" font-size="19"
-               font-weight="500" letter-spacing="6" fill="#fff" opacity=".75">OBODONLASHTIRISH</text>
        </g>`
     );
   }
@@ -471,7 +469,10 @@
       only.innerHTML =
         `<div id="a-standwide">${standGrid(6, 3, CELLS_WIDE)}</div>` +
         `<div id="a-platetall">${plateTall(3, '№ 42 — 63', '#0e9aab')}</div>` +
-        `<div id="a-tshirt">${tshirtArt('Поливаю', 'ваш двор', 'Hovlingizni sugʻoraman')}</div>`;
+        `<div id="a-tshirt">${tshirtArt('Поливаю', 'ваш двор', 'Hovlingizni sugʻoraman')}</div>` +
+        // На спине куртки: подстрочник нечитаем — строка одна; и цвет кобальтовый,
+        // потому что бирюза по бирюзе не читается вовсе.
+        `<div id="a-badgeback">${badge('ОБОДОНЛАШТИРИШ', '', '#12406e')}</div>`;
     }
   }
 
